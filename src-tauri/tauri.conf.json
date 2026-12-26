@@ -1,0 +1,53 @@
+{
+    "productName": "CatCursor",
+    "version": "1.0.0",
+    "identifier": "com.catcursor.desktop",
+    "build": {
+        "frontendDist": "../ui"
+    },
+    "app": {
+        "withGlobalTauri": true,
+        "windows": [
+            {
+                "label": "overlay",
+                "title": "CatCursor Overlay",
+                "url": "overlay.html",
+                "transparent": true,
+                "decorations": false,
+                "alwaysOnTop": true,
+                "skipTaskbar": true,
+                "resizable": false,
+                "shadow": false,
+                "focusable": false,
+                "visible": true,
+                "width": 800,
+                "height": 600
+            },
+            {
+                "label": "settings",
+                "title": "CatCursor — Cài đặt",
+                "url": "settings.html",
+                "width": 440,
+                "height": 700,
+                "minWidth": 380,
+                "minHeight": 540,
+                "resizable": true,
+                "center": true,
+                "visible": true
+            }
+        ],
+        "security": {
+            "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+        }
+    },
+    "bundle": {
+        "active": true,
+        "targets": [
+            "nsis"
+        ],
+        "icon": [
+            "icons/icon.png",
+            "icons/icon.ico"
+        ]
+    }
+}

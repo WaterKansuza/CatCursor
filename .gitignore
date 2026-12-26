@@ -1,0 +1,61 @@
+# =========================
+# Rust / Cargo build outputs
+# =========================
+**/target/
+**/*.rs.bk
+# (Giữ lại Cargo.lock để team build đúng cùng phiên bản crate cho ứng dụng binary)
+
+# =========================
+# Tauri generated & icons
+# =========================
+src-tauri/gen/
+src-tauri/icons/
+rust-native/icons/
+icons/
+# (Lưu ý: nên giữ 1 file logo.png gốc hoặc ghi rõ cách sinh icon trong README)
+
+# =========================
+# Node / Frontend tools
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+build/
+
+# =========================
+# Build artifacts & binaries
+# =========================
+*.exe
+*.msi
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.log
+*.tmp
+
+# =========================
+# Local golden snapshot dumps / temp test outputs
+# =========================
+tests/golden_out/
+tmp/
+.cache/
+
+# =========================
+# OS & Editor files
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

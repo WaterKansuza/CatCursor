@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>CatCursor — Cài đặt</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #14161a;
+            --card: #1d2026;
+            --border: #2c313a;
+            --text: #eef1f5;
+            --muted: #9aa3b2;
+            --accent: #eab73c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            margin: 0 0 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 0;
+        }
+
+        .row+.row {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        select,
+        input[type="range"] {
+            accent-color: var(--accent);
+        }
+
+        select {
+            background: #121418;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 5px 8px;
+        }
+
+        .range-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 175px;
+        }
+
+        .range-wrap input {
+            flex: 1;
+        }
+
+        .val {
+            width: 42px;
+            text-align: right;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        button {
+            background: #272b33;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 6px 10px;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            border-color: var(--accent);
+        }
+
+        button.primary {
+            background: var(--accent);
+            color: #161616;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        button.danger {
+            color: #ff7a85;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>
+        <span>CatCursor Desktop</span>
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="enabled" /> Bật thú
+        </label>
+    </h1>
+
+    <div class="card">
+        <h2>Ngoại hình</h2>
+        <div class="row">
+            <label for="coat">Thú / màu lông</label>
+            <select id="coat">
+                <option value="black">Mèo đen</option>
+                <option value="orange">Mèo cam sọc</option>
+                <option value="dog">Chó nâu</option>
+                <option value="pug">Chó Pug</option>
+                <option value="dachshund">Chó lạp xưởng</option>
+                <option value="hamster">Hamster vàng</option>
+                <option value="rabbit">Thỏ xám</option>
+            </select>
+        </div>
+        <div class="row">
+            <label for="size">Kích thước</label>
+            <div class="range-wrap">
+                <input type="range" id="size" min="0.25" max="4" step="0.05" />
+                <span class="val" id="sizeVal"></span>
+            </div>
+        </div>
+        <div class="row">
+            <label for="sitAfter">Đứng yên → ngồi (giây)</label>
+            <div class="range-wrap">
+                <input type="range" id="sitAfter" min="0.5" max="30" step="0.5" />
+                <span class="val" id="sitAfterVal"></span>
+            </div>
+        </div>
+        <div class="row">
+            <label for="sleepAfter">Ngồi → ngủ (giây)</label>
+            <div class="range-wrap">
+                <input type="range" id="sleepAfter" min="1" max="60" step="0.5" />
+                <span class="val" id="sleepAfterVal"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Bật / tắt tương tác</h2>
+        <div class="row"><label for="follow">Bám theo chuột</label><input type="checkbox" id="follow" /></div>
+        <div class="row"><label for="clicks">Vung chân khi click (trái / phải / giữa)</label><input type="checkbox"
+                id="clicks" /></div>
+        <div class="row"><label for="scrollRoll">Cuộn chuột để lăn 360°</label><input type="checkbox" id="scrollRoll" />
+        </div>
+        <div class="row"><label for="shake">Lắc chuột → xoay gừ gừ / chóng mặt</label><input type="checkbox"
+                id="shake" /></div>
+        <div class="row"><label for="idleSleep">Tự ngồi / nằm ngủ khi rảnh</label><input type="checkbox"
+                id="idleSleep" /></div>
+        <div class="row"><label for="dragStretch">Giữ kéo chuột → vươn vai kéo theo</label><input type="checkbox"
+                id="dragStretch" /></div>
+        <div class="row"><label for="systemLoading">Con trỏ Windows đang quay → hiện Loading</label><input
+                type="checkbox" id="systemLoading" /></div>
+        <div class="row"><label for="volumeMeow">Phím âm lượng (tăng/giảm/tắt) → kêu Meow</label><input type="checkbox"
+                id="volumeMeow" /></div>
+        <div class="row"><label for="autostart">Tự khởi động cùng Windows (ẩn bảng này)</label><input type="checkbox"
+                id="autostart" /></div>
+    </div>
+
+    <div class="card">
+        <h2>Âm thanh</h2>
+        <div class="row"><label for="sound">Bật âm thanh</label><input type="checkbox" id="sound" /></div>
+        <div class="row">
+            <label for="volume">Âm lượng</label>
+            <div class="range-wrap">
+                <input type="range" id="volume" min="0" max="1" step="0.05" />
+                <span class="val" id="volumeVal"></span>
+            </div>
+        </div>
+        <h2>Thử nhanh động tác</h2>
+        <div class="actions">
+            <button data-action="meow">Meow!</button>
+            <button data-action="stretch">Vươn vai</button>
+            <button data-action="loading">Loading</button>
+            <button data-action="roll">Lăn</button>
+            <button data-action="purr360">Xoay gừ gừ</button>
+            <button data-action="spinFall">Chóng mặt</button>
+            <button data-action="pawLeft">Chân trái</button>
+            <button data-action="pawRight">Chân phải</button>
+            <button data-action="pawBoth">Hai chân</button>
+            <button data-action="sleep">Ngủ</button>
+            <button data-action="wake">Dậy</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button id="hideBtn" class="primary">Ẩn xuống khay hệ thống</button>
+        <button id="quitBtn" class="danger">Thoát hoàn toàn</button>
+    </div>
+    <div class="hint">
+        Đóng cửa sổ này chỉ ẩn app vào góc phải dưới (System Tray). Overlay ngoài màn hình chỉ vẽ thú, không có menu nổi
+        và luôn giữ mũi tên chuột Windows gốc.
+    </div>
+
+    <script>
+        (async () => {
+            const { invoke } = window.__TAURI__.core;
+            const { listen } = window.__TAURI__.event;
+
+            const checks = [
+                'enabled', 'follow', 'clicks', 'dragStretch', 'systemLoading',
+                'volumeMeow', 'scrollRoll', 'shake', 'idleSleep', 'sound', 'autostart'
+            ];
+            const ranges = ['size', 'sitAfter', 'sleepAfter', 'volume'];
+            const coatEl = document.getElementById('coat');
+
+            let cfg = await invoke('get_settings');
+
+            function render(s) {
+                cfg = s;
+                coatEl.value = s.coat;
+                for (const id of checks) document.getElementById(id).checked = !!s[id];
+                for (const id of ranges) {
+                    document.getElementById(id).value = s[id];
+                    document.getElementById(id + 'Val').textContent =
+                        id === 'size' ? s[id].toFixed(2) + '×' :
+                            id === 'volume' ? Math.round(s[id] * 100) + '%' :
+                                s[id].toFixed(1) + 's';
+                }
+            }
+
+            async function save() {
+                const next = {
+                    coat: coatEl.value,
+                    enabled: document.getElementById('enabled').checked,
+                    follow: document.getElementById('follow').checked,
+                    clicks: document.getElementById('clicks').checked,
+                    dragStretch: document.getElementById('dragStretch').checked,
+                    systemLoading: document.getElementById('systemLoading').checked,
+                    volumeMeow: document.getElementById('volumeMeow').checked,
+                    scrollRoll: document.getElementById('scrollRoll').checked,
+                    shake: document.getElementById('shake').checked,
+                    idleSleep: document.getElementById('idleSleep').checked,
+                    autostart: document.getElementById('autostart').checked,
+                    size: parseFloat(document.getElementById('size').value),
+                    sitAfter: parseFloat(document.getElementById('sitAfter').value),
+                    sleepAfter: parseFloat(document.getElementById('sleepAfter').value),
+                    sound: document.getElementById('sound').checked,
+                    volume: parseFloat(document.getElementById('volume').value),
+                };
+                render(next);
+                cfg = await invoke('set_settings', { settings: next });
+            }
+
+            render(cfg);
+
+            coatEl.addEventListener('change', save);
+            for (const id of checks) document.getElementById(id).addEventListener('change', save);
+            for (const id of ranges) document.getElementById(id).addEventListener('input', save);
+
+            document.querySelectorAll('[data-action]').forEach((btn) => {
+                btn.addEventListener('click', () => invoke('trigger_action', { action: btn.dataset.action }));
+            });
+
+            document.getElementById('hideBtn').addEventListener('click', () => invoke('hide_settings'));
+            document.getElementById('quitBtn').addEventListener('click', () => invoke('quit_app'));
+
+            await listen('settings-changed', ({ payload }) => render(payload));
+        })();
+    </script>
+</body>
+
+</html>
